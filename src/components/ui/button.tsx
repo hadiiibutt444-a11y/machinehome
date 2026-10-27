@@ -16,6 +16,10 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        electric: "bg-electric text-electric-foreground shadow hover:bg-electric/90",
+        onDark:
+          "border border-navy-foreground/30 bg-transparent text-navy-foreground hover:bg-navy-foreground/10",
+        whatsapp: "bg-whatsapp text-whatsapp-foreground shadow hover:bg-whatsapp/90",
       },
       size: {
         default: "h-9 px-4 py-2",
