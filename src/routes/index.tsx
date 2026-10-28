@@ -1,24 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { bundleQuery } from "@/lib/queries";
+import { DEFAULT_SETTINGS } from "@/lib/types";
+import { About, CategoryGrid, ContactBlock, Featured, Hero, Promo, SpareParts, Testimonials, Trust, Why } from "@/components/site/sections";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  loader: ({ context }) => context.queryClient.ensureQueryData(bundleQuery()),
+  head: () => ({
+    meta: [
+      { title: "MACHINE HOME — Air Compressors & Workshop Equipment in Pakistan" },
+      { name: "description", content: "Premium air compressors, tyre changers, wheel balancers, lifts and industrial equipment supplied nationwide across Pakistan from Lahore." },
+      { property: "og:title", content: "MACHINE HOME — Powering Workshops. Delivering Performance." },
+      { property: "og:description", content: "Premium air compressors, workshop equipment and industrial solutions across Pakistan." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const { data } = useSuspenseQuery(bundleQuery());
+  const settings = { ...DEFAULT_SETTINGS, ...data.settings };
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero slides={data.slides} settings={settings} />
+      {data.sections.filter((s) => s.enabled).map((s) => {
+        const c = (s.content ?? {}) as Record<string, unknown>;
+        switch (s.key) {
+          case "trust": return <Trust key={s.key} c={c} />;
+          case "about": return <About key={s.key} c={c} />;
+          case "categories": return <CategoryGrid key={s.key} categories={data.categories} c={c} />;
+          case "featured": return <Featured key={s.key} products={data.featured} c={c} />;
+          case "why": return <Why key={s.key} c={c} />;
+          case "spare_parts": return <SpareParts key={s.key} c={c} />;
+          case "testimonials": return <Testimonials key={s.key} items={data.testimonials} c={c} />;
+          case "promo": return <Promo key={s.key} c={c} settings={settings} />;
+          case "contact": return <ContactBlock key={s.key} c={c} settings={settings} />;
+          default: return null;
+        }
+      })}
+    </>
   );
 }
