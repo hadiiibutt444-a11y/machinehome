@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the website's visual system in semantic global CSS tokens and shared site components, so catalog and content pages remain consistent without changing data or business logic.
+- Render the trusted customer showcase as a browser-safe presentation component; it must not change existing content management or database behavior.

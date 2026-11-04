@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { bundleQuery } from "@/lib/queries";
 import { DEFAULT_SETTINGS } from "@/lib/types";
+import { TrustedCustomers } from "@/components/site/TrustedCustomers";
 import { About, CategoryGrid, ContactBlock, Featured, Hero, Promo, SpareParts, Testimonials, Trust, Why } from "@/components/site/sections";
 
 export const Route = createFileRoute("/")({
@@ -25,6 +26,7 @@ function Home() {
   return (
     <>
       <Hero slides={data.slides} settings={settings} />
+      <TrustedCustomers />
       {data.sections.filter((s) => s.enabled).map((s) => {
         const c = (s.content ?? {}) as Record<string, unknown>;
         switch (s.key) {
