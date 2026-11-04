@@ -11,10 +11,10 @@ export function ProductCard({ p }: { p: ProductWithImages }) {
   const price = p.sale_price ?? p.price;
   const showPrice = !p.quote_only && price != null;
   return (
-    <article className="group flex flex-col overflow-hidden rounded-md border bg-card shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+    <article className="group flex flex-col overflow-hidden rounded-sm border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-electric hover:shadow-lift">
       <Link to="/products/$slug" params={{ slug: p.slug }} className="relative block aspect-[4/3] overflow-hidden bg-muted">
         {img ? (
-          <img src={img} alt={p.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <img src={img} alt={p.name} loading="lazy" className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
         ) : (
           <div className="grid h-full place-items-center text-muted-foreground"><ImageOff className="h-8 w-8" /></div>
         )}

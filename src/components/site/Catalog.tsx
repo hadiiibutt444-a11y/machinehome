@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { productsQuery } from "@/lib/queries";
 import { ProductCard, ProductGridSkeleton } from "./ProductCard";
 
@@ -25,7 +26,7 @@ export function Catalog({ category, categories }: { category?: string; categorie
 
   return (
     <div>
-      <form className="grid gap-3 rounded-md border bg-card p-4 shadow-card md:grid-cols-[1fr_auto_auto_auto]" onSubmit={(e) => { e.preventDefault(); setTerm(q); setLimit(PAGE); }}>
+      <form className="grid gap-3 border-y bg-muted/50 px-0 py-5 md:grid-cols-[1fr_auto_auto_auto]" onSubmit={(e) => { e.preventDefault(); setTerm(q); setLimit(PAGE); }}>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input value={q} onChange={(e) => setQ(e.target.value)} onBlur={() => setTerm(q)} placeholder="Search by name, model, code or specification" className="pl-9" aria-label="Search products" />
@@ -60,7 +61,7 @@ export function Catalog({ category, categories }: { category?: string; categorie
             <div className="mb-4 text-sm text-muted-foreground">{filtered.length} product{filtered.length === 1 ? "" : "s"}</div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{filtered.slice(0, limit).map((p) => <ProductCard key={p.id} p={p} />)}</div>
             {filtered.length > limit && (
-              <div className="mt-10 text-center"><button className="rounded-md border px-6 py-2.5 text-sm font-semibold hover:bg-accent" onClick={() => setLimit((l) => l + PAGE)}>Load more</button></div>
+              <div className="mt-10 text-center"><Button variant="outline" onClick={() => setLimit((l) => l + PAGE)}>Load more</Button></div>
             )}
           </>
         )}
@@ -71,11 +72,11 @@ export function Catalog({ category, categories }: { category?: string; categorie
 
 export function PageHero({ eyebrow, title, sub }: { eyebrow?: string; title: string; sub?: string }) {
   return (
-    <section className="bg-navy py-14 text-navy-foreground md:py-20">
+    <section className="border-b border-border bg-muted py-14 text-foreground md:py-20">
       <div className="container-site">
         {eyebrow && <div className="eyebrow">{eyebrow}</div>}
         <h1 className="mt-3 font-display text-3xl font-black md:text-5xl">{title}</h1>
-        {sub && <p className="mt-3 max-w-2xl text-navy-muted">{sub}</p>}
+        {sub && <p className="mt-3 max-w-2xl text-muted-foreground">{sub}</p>}
       </div>
     </section>
   );

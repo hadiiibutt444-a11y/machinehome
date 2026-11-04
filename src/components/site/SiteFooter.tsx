@@ -6,8 +6,8 @@ import { waLink } from "@/lib/whatsapp";
 export function SiteFooter({ settings, categories }: { settings: SiteSettings; categories: { name: string; slug: string }[] }) {
   const name = settings.companyName || "MACHINE HOME";
   return (
-    <footer className="bg-navy text-navy-foreground">
-      <div className="container-site grid gap-10 py-16 md:grid-cols-4">
+    <footer className="site-footer bg-navy text-navy-foreground">
+      <div className="container-site grid gap-10 py-20 md:grid-cols-4">
         <div className="md:col-span-1">
           <div className="font-display text-xl font-extrabold">{name}</div>
           <p className="mt-3 text-sm leading-relaxed text-navy-muted">{settings.footerText}</p>
