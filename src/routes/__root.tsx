@@ -97,7 +97,8 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function PublicShell({ children }: { children: ReactNode }) {
-  const { data } = useQuery(settingsQuery());
+  const initialData = Route.useLoaderData();
+  const { data } = useQuery({ ...settingsQuery(), initialData });
   const settings = { ...DEFAULT_SETTINGS, ...(data?.settings ?? {}) };
   return (
     <div className="flex min-h-screen flex-col">
