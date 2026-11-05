@@ -185,11 +185,11 @@
 .site-header { box-shadow: var(--shadow-card); }
 .category-photo { mix-blend-mode: multiply; }
 @media (max-width: 767px) {
-  .site-hero { height: 760px; min-height: 0; max-height: none; }
-  .hero-title { font-size: 36px; max-width: 420px; }
+  .site-hero { height: 660px; min-height: 0; max-height: none; }
+  .hero-title { font-size: 32px; max-width: 420px; }
   .site-hero img { height: 48%; top: auto; bottom: 0; object-position: 72% center !important; }
   .site-hero .bg-hero-overlay { background: linear-gradient(180deg, var(--hero-surface) 0%, var(--hero-surface) 50%, color-mix(in oklab, var(--hero-surface) 60%, transparent) 62%, transparent 76%); }
-  .site-hero .hero-content { justify-content: flex-start; padding-top: 40px; }
+  .site-hero .hero-content { justify-content: flex-start; padding-top: 30px; }
   .site-hero .hero-caption { display: none; }
   .customer-grid { gap: 12px; }
 }

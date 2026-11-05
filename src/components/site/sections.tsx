@@ -12,6 +12,8 @@ import { EquipmentIllustration } from "./EquipmentIllustration";
 import pistonPhoto from "@/assets/category-piston-compressor.jpg";
 import screwPhoto from "@/assets/category-screw-compressor.jpg";
 import tyrePhoto from "@/assets/category-tyre-changer.jpg";
+import wheelPhoto from "@/assets/category-wheel-balancer.jpg";
+import liftPhoto from "@/assets/category-vehicle-lift.jpg";
 import type { Category, HeroSlide, ProductWithImages, SiteSettings, Testimonial } from "@/lib/types";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -126,13 +128,13 @@ export function CategoryGrid({ categories, c }: { categories: Category[]; c?: C 
 }
 
 export function CategoryCard({ cat }: { cat: Category }) {
-  const photo = cat.image_url || (cat.slug === "air-compressors" ? pistonPhoto : cat.slug.includes("screw") ? screwPhoto : cat.slug === "tyre-changers" ? tyrePhoto : null);
+  const photo = cat.image_url || (cat.slug === "air-compressors" ? pistonPhoto : cat.slug === "screw-compressors" ? screwPhoto : cat.slug === "tyre-changers" ? tyrePhoto : cat.slug === "wheel-balancers" ? wheelPhoto : cat.slug === "two-post-lifts" ? liftPhoto : null);
   return (
     <Link to="/categories/$slug" params={{ slug: cat.slug }} className="equipment-category group relative flex flex-col overflow-hidden rounded-md border bg-card text-card-foreground transition-all hover:-translate-y-1 hover:shadow-card">
       {photo ? (
         <div className="aspect-[4/3] bg-muted"><img src={photo} alt={cat.name} loading="lazy" width={1024} height={768} className="category-photo h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105" /></div>
       ) : (
-        <div className="aspect-[3/2] bg-muted/70 p-6 transition-transform duration-500 group-hover:scale-105"><EquipmentIllustration slug={cat.slug} /></div>
+        <div className="aspect-[4/3] bg-muted/70 p-6 transition-transform duration-500 group-hover:scale-105"><EquipmentIllustration slug={cat.slug} /></div>
       )}
       <div className="relative flex flex-1 flex-col p-5">
         <h3 className="font-display text-lg font-bold">{cat.name}</h3>

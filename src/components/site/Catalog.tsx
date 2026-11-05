@@ -75,8 +75,8 @@ export function PageHero({ eyebrow, title, sub }: { eyebrow?: string; title: str
     <section className="border-b border-border bg-muted py-14 text-foreground md:py-20">
       <div className="container-site">
         {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-        <h1 className="mt-3 font-display text-3xl font-black md:text-5xl">{title}</h1>
-        {sub && <p className="mt-3 max-w-2xl text-muted-foreground">{sub}</p>}
+        <h1 className="mt-3 font-display text-3xl font-semibold md:text-5xl">{title}</h1>
+        {sub && <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{sub}</p>}
       </div>
     </section>
   );

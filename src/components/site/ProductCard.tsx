@@ -11,7 +11,7 @@ export function ProductCard({ p }: { p: ProductWithImages }) {
   const price = p.sale_price ?? p.price;
   const showPrice = !p.quote_only && price != null;
   return (
-    <article className="group flex flex-col overflow-hidden rounded-sm border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-electric hover:shadow-lift">
+    <article className="group flex flex-col overflow-hidden rounded-md border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-electric hover:shadow-card">
       <Link to="/products/$slug" params={{ slug: p.slug }} className="relative block aspect-[4/3] overflow-hidden bg-muted">
         {img ? (
           <img src={img} alt={p.name} loading="lazy" className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
@@ -19,12 +19,12 @@ export function ProductCard({ p }: { p: ProductWithImages }) {
           <div className="grid h-full place-items-center text-muted-foreground"><ImageOff className="h-8 w-8" /></div>
         )}
         <div className="absolute left-3 top-3 flex gap-1.5">
-          {p.featured && <span className="rounded-sm bg-navy px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-navy-foreground">Featured</span>}
-          {p.is_new && <span className="rounded-sm bg-electric px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-electric-foreground">New</span>}
+          {p.featured && <span className="rounded-sm bg-navy px-2 py-0.5 text-[10px] font-bold uppercase text-navy-foreground">Featured</span>}
+          {p.is_new && <span className="rounded-sm bg-electric px-2 py-0.5 text-[10px] font-bold uppercase text-electric-foreground">New</span>}
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-5">
-        <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{p.categories?.name ?? "Equipment"}</div>
+        <div className="text-xs font-semibold uppercase text-muted-foreground">{p.categories?.name ?? "Equipment"}</div>
         <Link to="/products/$slug" params={{ slug: p.slug }} className="mt-1.5 font-display text-lg font-bold leading-snug hover:text-electric">{p.name}</Link>
         {(p.model || p.sku) && <div className="mt-1 text-xs text-muted-foreground">{p.model && `Model ${p.model}`}{p.model && p.sku && " · "}{p.sku && `Code ${p.sku}`}</div>}
         {p.short_description && <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{p.short_description}</p>}
