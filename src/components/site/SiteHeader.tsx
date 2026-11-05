@@ -22,16 +22,16 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
   const name = settings.companyName || "MACHINE HOME";
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-card text-foreground">
-      <div className="hidden bg-navy text-navy-muted md:block"><div className="container-site flex h-8 items-center justify-between text-[11px]"><span>Workshop & Industrial Equipment Specialists</span><span className="flex items-center gap-2"><MapPin className="h-3 w-3" /> Pakistan · Nationwide Supply</span></div></div>
-      <div className="container-site flex h-20 items-center justify-between gap-3 md:h-24">
+    <header className="site-header sticky top-0 z-40 border-b bg-card text-foreground">
+      <div className="hidden border-b bg-muted text-muted-foreground md:block"><div className="container-site flex h-8 items-center justify-between text-[11px]"><span>Workshop & Industrial Equipment Specialists</span><span className="flex items-center gap-2"><MapPin className="h-3 w-3" /> Pakistan · Nationwide Supply</span></div></div>
+      <div className="container-site flex h-[72px] items-center justify-between gap-3 md:h-[88px]">
         <Link to="/" className="flex min-w-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           {settings.logoUrl ? (
             <img src={settings.logoUrl} alt={name} className="h-9 w-auto md:h-11" />
           ) : (
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-electric text-electric-foreground"><Cog className="h-7 w-7" strokeWidth={2.5} /></span>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-navy text-navy-foreground"><Cog className="h-7 w-7" strokeWidth={1.5} /></span>
           )}
-          <span className="min-w-0 font-display text-base font-black leading-tight md:text-xl">{name}<span className="mt-1 block font-sans text-[9px] font-semibold text-muted-foreground md:text-[10px]">WORKSHOP & INDUSTRIAL EQUIPMENT</span></span>
+          <span className="min-w-0 font-display text-base font-bold leading-tight md:text-xl">{name}<span className="mt-1 block font-sans text-[9px] font-medium text-muted-foreground md:text-[10px]">WORKSHOP & INDUSTRIAL EQUIPMENT</span></span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -39,7 +39,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             <Link
               key={l.to}
               to={l.to}
-              className="border-b-2 border-transparent px-2.5 py-3 text-xs font-semibold text-muted-foreground transition-colors hover:text-electric"
+              className="border-b-2 border-transparent px-2.5 py-3 text-xs font-medium text-muted-foreground transition-colors hover:text-electric"
               activeProps={{ className: "border-electric text-electric" }}
               activeOptions={{ exact: l.to === "/" }}
             >

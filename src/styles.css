@@ -67,25 +67,25 @@
   --card-foreground: oklch(0.23 0.005 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2 0.04 260);
-  --primary: oklch(0.55 0.22 27);
+  --primary: oklch(0.43 0.085 190);
   --primary-foreground: oklch(0.98 0.005 250);
   --secondary: oklch(0.94 0.003 260);
   --secondary-foreground: oklch(0.23 0.005 260);
   --muted: oklch(0.96 0.002 260);
   --muted-foreground: oklch(0.5 0.008 260);
-  --accent: oklch(0.95 0.015 27);
-  --accent-foreground: oklch(0.38 0.12 27);
+  --accent: oklch(0.95 0.015 190);
+  --accent-foreground: oklch(0.35 0.07 190);
   --destructive: oklch(0.577 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.9 0.01 255);
   --input: oklch(0.88 0.012 255);
-  --ring: oklch(0.55 0.22 27);
+  --ring: oklch(0.43 0.085 190);
 
   --navy: oklch(0.2 0.005 260);
   --navy-foreground: oklch(0.98 0.001 260);
   --navy-muted: oklch(0.76 0.006 260);
   --steel: oklch(0.42 0.009 260);
-  --electric: oklch(0.58 0.22 27);
+  --electric: oklch(0.43 0.085 190);
   --equipment-surface: oklch(0.89 0.005 260);
   --electric-foreground: oklch(0.99 0 0);
   --whatsapp: oklch(0.68 0.17 150);
@@ -94,7 +94,8 @@
 
   --shadow-card: 0 1px 2px oklch(0.2 0.04 260 / 6%), 0 8px 24px -12px oklch(0.2 0.04 260 / 18%);
   --shadow-lift: 0 2px 4px oklch(0.2 0.04 260 / 6%), 0 24px 48px -20px oklch(0.2 0.04 260 / 30%);
-  --gradient-hero: linear-gradient(90deg, oklch(0.15 0.004 260 / 0.88) 0%, oklch(0.15 0.004 260 / 0.64) 42%, oklch(0.15 0.004 260 / 0.04) 75%);
+  --hero-surface: oklch(0.97 0.002 190);
+  --gradient-hero: linear-gradient(90deg, var(--hero-surface) 0%, color-mix(in oklab, var(--hero-surface) 96%, transparent) 25%, color-mix(in oklab, var(--hero-surface) 68%, transparent) 42%, transparent 65%);
   --customer-green: oklch(0.48 0.14 157);
   --customer-blue: oklch(0.45 0.14 253);
   --customer-purple: oklch(0.42 0.14 316);
@@ -170,29 +171,27 @@
 .eyebrow { display: flex; align-items: center; gap: 0.65rem; }
 .eyebrow::before { content: ""; width: 1.35rem; height: 2px; flex-shrink: 0; background: currentColor; }
 .text-center .eyebrow { justify-content: center; }
-.site-hero { height: min(760px, 76svh); min-height: 600px; }
-.site-hero .eyebrow { color: var(--navy-foreground); }
-.hero-title { font-size: 64px; line-height: 1.04; max-width: 690px; }
-.hero-brand { color: var(--navy-muted); font-size: 13px; font-weight: 800; }
-.hero-caption { border-left: 2px solid var(--electric); }
-.customer-grid { border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
-.customer-wordmark { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.customer-pso, .customer-hpe { color: var(--customer-green); }
-.customer-hpe::before { content: ""; display: block; width: 48px; height: 12px; border: 3px solid currentColor; margin: 0 auto 5px; }
-.customer-pso { font-style: italic; }
-.customer-aramco, .customer-daewoo { color: var(--customer-blue); }
-.customer-elite, .customer-faisal { color: var(--electric); }
-.customer-diamond { color: var(--customer-purple); }
-.customer-zs { color: var(--foreground); }
-.equipment-category { border-bottom: 3px solid transparent; }
-.equipment-category:hover { border-bottom-color: var(--electric); }
-.site-footer { border-top: 4px solid var(--electric); }
+.site-hero { height: min(680px, 70svh); min-height: 560px; background: var(--hero-surface); }
+.hero-title { font-size: 54px; line-height: 1.12; max-width: 540px; font-weight: 700; }
+.hero-brand { color: var(--electric); font-size: 12px; font-weight: 700; }
+.hero-caption { border-top: 1px solid var(--border); padding-top: 16px; }
+.customer-grid { gap: 24px; }
+.customer-wordmark { color: var(--steel); }
+.customer-hpe::before { content: ""; display: block; width: 42px; height: 10px; border: 2px solid var(--steel); margin: 0 auto 6px; }
+.equipment-category { border-color: transparent; }
+.equipment-category:hover { border-color: var(--border); }
+.site-footer { border-top: 1px solid var(--border); }
+.section-heading { line-height: 1.2; }
+.site-header { box-shadow: var(--shadow-card); }
+.category-photo { mix-blend-mode: multiply; }
 @media (max-width: 767px) {
-  .site-hero { height: 650px; min-height: 570px; max-height: none; }
-  .hero-title { font-size: 40px; max-width: 450px; }
-  .site-hero img { object-position: 64% center !important; }
-  .site-hero .bg-hero-overlay { background: linear-gradient(90deg, var(--navy), color-mix(in oklab, var(--navy) 70%, transparent)); }
+  .site-hero { height: 660px; min-height: 0; max-height: none; }
+  .hero-title { font-size: 32px; max-width: 420px; }
+  .site-hero img { height: 48%; top: auto; bottom: 0; object-position: 72% center !important; }
+  .site-hero .bg-hero-overlay { background: linear-gradient(180deg, var(--hero-surface) 0%, var(--hero-surface) 50%, color-mix(in oklab, var(--hero-surface) 60%, transparent) 62%, transparent 76%); }
+  .site-hero .hero-content { justify-content: flex-start; padding-top: 30px; }
   .site-hero .hero-caption { display: none; }
+  .customer-grid { gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
