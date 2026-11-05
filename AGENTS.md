@@ -11,3 +11,4 @@
 
 - Keep the website's visual system in semantic global CSS tokens and shared site components, so catalog and content pages remain consistent without changing data or business logic.
 - Render the trusted customer showcase as a browser-safe presentation component; it must not change existing content management or database behavior.
+- Use bundled equipment photography only as presentation fallbacks; uploaded media and managed content must continue to take precedence.
