@@ -83,9 +83,9 @@ export function Trust({ c }: { c: C }) {
     <section className="relative z-10 -mt-10"><div className="container-site"><div className="rounded-lg border bg-card/90 shadow-card backdrop-blur">
       <div className="grid grid-cols-2 gap-6 p-6 md:grid-cols-4 md:p-8">
         {items.map((t) => (
-          <div key={t} className="flex items-center gap-3 text-sm font-semibold"><span className="grid h-8 w-8 shrink-0 place-items-center text-electric"><Check className="h-5 w-5" /></span>{t}</div>
+          <div key={t} className="flex items-center gap-3 text-sm font-semibold"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent text-electric"><Check className="h-5 w-5" /></span>{t}</div>
         ))}
-      </div>
+      </div></div></div>
     </section>
   );
 }
