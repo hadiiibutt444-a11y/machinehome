@@ -10,17 +10,23 @@ const customers = [
 ];
 
 export function TrustedCustomers() {
+  const loop = [...customers, ...customers];
   return (
-    <section className="customer-section border-b bg-card py-10 md:py-12" aria-labelledby="trusted-customers">
+    <section className="customer-section border-y bg-navy py-12 md:py-16" aria-labelledby="trusted-customers">
       <div className="container-site">
-        <h2 id="trusted-customers" className="text-center text-xs font-semibold uppercase text-muted-foreground">Our trusted customers</h2>
-        <div className="customer-grid mt-7 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
-          {customers.map((customer) => (
-            <div key={customer.name} className="customer-wordmark flex min-h-16 flex-col items-center justify-center px-2 text-center">
-              <span className={`font-display text-base font-bold ${customer.className}`}>{customer.name}</span>
-            </div>
-          ))}
+        <div className="text-center">
+          <div className="eyebrow justify-center">Trusted by industry leaders</div>
+          <h2 id="trusted-customers" className="mt-3 font-display text-2xl font-bold md:text-3xl">Our <span className="text-gold">trusted customers</span></h2>
         </div>
+      </div>
+      <div className="customer-marquee mt-10 overflow-hidden">
+        <ul className="customer-track flex w-max gap-4">
+          {loop.map((customer, i) => (
+            <li key={i} aria-hidden={i >= customers.length} className="customer-wordmark flex h-20 min-w-48 items-center justify-center rounded-lg border bg-card px-8">
+              <span className={`font-display text-lg font-extrabold tracking-wide ${customer.className}`}>{customer.name}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
