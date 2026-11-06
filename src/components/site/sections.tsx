@@ -50,10 +50,11 @@ export function Hero({ slides, settings }: { slides: HeroSlide[]; settings: Site
         <div key={s.id} className={`absolute inset-0 transition-opacity duration-1000 ${idx === i ? "opacity-100" : "opacity-0"}`} aria-hidden={idx !== i}>
           <img src={s.image_url || heroFallback} alt="" width={1920} height={1088} className="absolute inset-0 -z-10 h-full w-full object-cover" style={{ objectPosition: s.image_position }} />
           <div className="absolute inset-0 -z-10 bg-hero-overlay" style={s.image_url ? { opacity: Math.min(1, Math.max(0, Number(s.overlay) + 0.35)) } : undefined} />
-          <div className="hero-content container-site relative flex h-full flex-col justify-center">
-            <div className={`max-w-xl pb-12 ${idx === i ? "animate-fade-up" : ""}`}>
+          <div className="hero-content container-site relative flex h-full min-h-[inherit] flex-col justify-center">
+            <div className={`max-w-2xl pb-12 ${idx === i ? "animate-fade-up" : ""}`}>
               <div className="hero-brand mb-5">{settings.companyName} — INDUSTRIAL EQUIPMENT</div>
               <h1 className="hero-title font-display">{s.headline}</h1>
+              <div className="mt-6 h-px w-24 bg-gold" />
               {s.subtitle && <p className="mt-5 max-w-md text-base leading-relaxed text-steel">{s.subtitle}</p>}
               <div className="mt-8 flex flex-wrap gap-3">
                 {s.primary_label && <Button asChild size="lg" variant="electric"><SmartLink href={s.primary_link} settings={settings}>{s.primary_label} <ArrowRight /></SmartLink></Button>}
@@ -79,8 +80,8 @@ export function Trust({ c }: { c: C }) {
   const items: string[] = c.items ?? [];
   if (!items.length) return null;
   return (
-    <section className="border-b bg-card">
-      <div className="container-site grid grid-cols-2 gap-6 py-7 md:grid-cols-4">
+    <section className="relative z-10 -mt-10"><div className="container-site"><div className="rounded-lg border bg-card/90 shadow-card backdrop-blur">
+      <div className="grid grid-cols-2 gap-6 p-6 md:grid-cols-4 md:p-8">
         {items.map((t) => (
           <div key={t} className="flex items-center gap-3 text-sm font-semibold"><span className="grid h-8 w-8 shrink-0 place-items-center text-electric"><Check className="h-5 w-5" /></span>{t}</div>
         ))}
@@ -94,8 +95,8 @@ export function About({ c }: { c: C }) {
     <section className="py-20 md:py-28">
       <div className="container-site grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="relative pr-5 pb-5">
-          <img src={c.image_url || aboutFallback} alt="Workshop equipment" loading="lazy" width={1200} height={1408} className="aspect-[5/4] w-full rounded-sm object-cover" />
-          <div className="absolute bottom-0 right-0 bg-navy px-6 py-5 font-display text-sm font-semibold text-navy-foreground">MACHINE HOME <span className="mt-1 block font-sans text-xs font-normal text-navy-muted">Built for industry.</span></div>
+          <img src={c.image_url || aboutFallback} alt="Workshop equipment" loading="lazy" width={1200} height={1408} className="aspect-[5/4] w-full rounded-lg border object-cover shadow-card" />
+          <div className="absolute bottom-0 right-0 bg-gold px-6 py-5 font-display text-sm font-bold text-electric-foreground shadow-gold">MACHINE HOME <span className="mt-1 block font-sans text-xs font-medium">Built for industry.</span></div>
         </div>
         <div>
           <SectionHead eyebrow={c.eyebrow} heading={c.heading} />
@@ -104,7 +105,7 @@ export function About({ c }: { c: C }) {
           </div>
           {Array.isArray(c.stats) && c.stats.length > 0 && (
             <div className="mt-8 grid grid-cols-3 gap-4 border-t pt-6">
-              {c.stats.map((s: C, i: number) => <div key={i}><div className="font-display text-2xl font-extrabold">{s.value}</div><div className="text-xs text-muted-foreground">{s.label}</div></div>)}
+              {c.stats.map((s: C, i: number) => <div key={i}><div className="font-display text-3xl font-extrabold text-gold">{s.value}</div><div className="text-xs text-muted-foreground">{s.label}</div></div>)}
             </div>
           )}
           {c.cta_label && <Button asChild className="mt-8" size="lg"><SmartLink href={c.cta_link}>{c.cta_label} <ArrowRight /></SmartLink></Button>}
@@ -116,7 +117,7 @@ export function About({ c }: { c: C }) {
 
 export function CategoryGrid({ categories, c }: { categories: Category[]; c?: C }) {
   return (
-    <section className="bg-muted/50 py-20 md:py-28">
+    <section className="bg-section-glow py-20 md:py-28">
       <div className="container-site">
         <div className="flex flex-wrap items-end justify-between gap-6"><SectionHead eyebrow={c?.eyebrow} heading={c?.heading} sub={c?.subheading} /><Button asChild variant="link"><Link to="/products">All equipment <ArrowRight /></Link></Button></div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -132,7 +133,7 @@ export function CategoryCard({ cat }: { cat: Category }) {
   return (
     <Link to="/categories/$slug" params={{ slug: cat.slug }} className="equipment-category group relative flex flex-col overflow-hidden rounded-md border bg-card text-card-foreground transition-all hover:-translate-y-1 hover:shadow-card">
       {photo ? (
-        <div className="aspect-[4/3] bg-muted"><img src={photo} alt={cat.name} loading="lazy" width={1024} height={768} className="category-photo h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105" /></div>
+        <div className="photo-stage aspect-[4/3]"><img src={photo} alt={cat.name} loading="lazy" width={1024} height={768} className="category-photo h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105" /></div>
       ) : (
         <div className="aspect-[4/3] bg-muted/70 p-6 transition-transform duration-500 group-hover:scale-105"><EquipmentIllustration slug={cat.slug} /></div>
       )}
@@ -166,15 +167,15 @@ export function Featured({ products, c }: { products: ProductWithImages[]; c: C 
 export function Why({ c }: { c: C }) {
   const items: C[] = c.items ?? [];
   return (
-    <section className="bg-navy py-20 text-navy-foreground md:py-28">
+    <section className="bg-navy bg-section-glow py-20 text-navy-foreground md:py-28">
       <div className="container-site">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} sub={c.subheading} />
-        <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((it, i) => {
             const Icon = ((Icons as unknown as Record<string, Icons.LucideIcon>)[it.icon] ?? Icons.ShieldCheck);
             return (
-              <div key={i} className="border-t border-navy-foreground/20 py-7">
-                <Icon className="h-7 w-7 text-electric" />
+              <div key={i} className="group rounded-lg border bg-card/60 p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
+                <span className="grid h-12 w-12 place-items-center rounded-md bg-accent text-electric transition-colors group-hover:bg-gold group-hover:text-electric-foreground"><Icon className="h-6 w-6" /></span>
                 <h3 className="mt-5 font-display text-lg font-bold">{it.title}</h3>
                 <p className="mt-2 text-sm text-navy-muted">{it.text}</p>
               </div>
@@ -189,7 +190,7 @@ export function Why({ c }: { c: C }) {
 export function SpareParts({ c }: { c: C }) {
   return (
     <section className="py-20 md:py-24">
-      <div className="container-site grid items-center gap-8 border-l-4 border-electric md:grid-cols-[1fr_auto]">
+      <div className="container-site grid items-center gap-8 rounded-lg border bg-card bg-section-glow p-8 shadow-card md:grid-cols-[1fr_auto] md:p-12">
         <div>
           <SectionHead eyebrow={c.eyebrow} heading={c.heading} sub={c.body} />
         </div>
@@ -202,7 +203,7 @@ export function SpareParts({ c }: { c: C }) {
 export function Testimonials({ items, c }: { items: Testimonial[]; c: C }) {
   if (!items.length) return null;
   return (
-    <section className="bg-muted/50 py-20 md:py-28">
+    <section className="bg-section-glow py-20 md:py-28">
       <div className="container-site">
         <SectionHead eyebrow={c.eyebrow} heading={c.heading} center />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -224,7 +225,7 @@ export function Testimonials({ items, c }: { items: Testimonial[]; c: C }) {
 
 export function Promo({ c, settings }: { c: C; settings: SiteSettings }) {
   return (
-    <section className="bg-electric py-16 text-electric-foreground">
+    <section className="bg-gold py-16 text-electric-foreground">
       <div className="container-site flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div>
           <h2 className="font-display text-2xl font-extrabold md:text-3xl">{c.heading}</h2>
