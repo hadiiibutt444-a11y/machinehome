@@ -1,4 +1,5 @@
 # Website redesign
+- [x] Replace dark graphite-and-gold colors with the user's chosen Clean Steel palette, preserving all features.
 - [x] Replace the rejected redesign with a premium modern industrial presentation while preserving all functionality and trusted customers.
 - [x] Verify desktop/mobile homepage, category navigation, mobile contact menu and empty cart; routing test passed. Existing catalog has no products, so populated cart remains unverified.
 - [x] Apply a professional industrial visual system without changing functionality.

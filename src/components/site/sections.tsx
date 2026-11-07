@@ -45,7 +45,7 @@ export function Hero({ slides, settings }: { slides: HeroSlide[]; settings: Site
   }, [slides.length]);
   const list = slides.length ? slides : [{ id: "x", headline: "Powering Workshops. Delivering Performance.", subtitle: "", image_url: null, overlay: 0.55, image_position: "center", primary_label: "Explore Products", primary_link: "/products", secondary_label: "Contact on WhatsApp", secondary_link: "whatsapp" } as HeroSlide];
   return (
-    <section className="site-hero relative isolate overflow-hidden text-foreground">
+    <section className="site-hero relative isolate overflow-hidden text-navy-foreground">
       {list.map((s, idx) => (
         <div key={s.id} className={`absolute inset-0 transition-opacity duration-1000 ${idx === i ? "opacity-100" : "opacity-0"}`} aria-hidden={idx !== i}>
           <img src={s.image_url || heroFallback} alt="" width={1920} height={1088} className="absolute inset-0 -z-10 h-full w-full object-cover" style={{ objectPosition: s.image_position }} />
