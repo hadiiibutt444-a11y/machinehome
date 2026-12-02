@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { productsQuery } from "@/lib/queries";
 import { ProductCard, ProductGridSkeleton } from "./ProductCard";
+import { ImageBanner } from "./ImageBanner";
+import compressorBanner from "@/assets/clean-steel-compressor-banner.jpg";
 
 type Sort = "newest" | "name" | "price_asc" | "price_desc";
 const PAGE = 12;
@@ -70,14 +72,8 @@ export function Catalog({ category, categories }: { category?: string; categorie
   );
 }
 
-export function PageHero({ eyebrow, title, sub }: { eyebrow?: string; title: string; sub?: string }) {
+export function PageHero({ eyebrow, title, sub, image = compressorBanner, imageAlt = "Industrial air compressor and air receiver in a modern workshop" }: { eyebrow?: string; title: string; sub?: string; image?: string; imageAlt?: string }) {
   return (
-    <section className="border-b border-border bg-muted py-14 text-foreground md:py-20">
-      <div className="container-site">
-        {eyebrow && <div className="eyebrow">{eyebrow}</div>}
-        <h1 className="mt-3 font-display text-3xl font-semibold md:text-5xl">{title}</h1>
-        {sub && <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{sub}</p>}
-      </div>
-    </section>
+    <ImageBanner image={image} alt={imageAlt} eyebrow={eyebrow} title={title} description={sub} variant="page" titleAs="h1" />
   );
 }

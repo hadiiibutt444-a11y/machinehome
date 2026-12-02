@@ -3,7 +3,9 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { bundleQuery } from "@/lib/queries";
 import { DEFAULT_SETTINGS } from "@/lib/types";
 import { TrustedCustomers } from "@/components/site/TrustedCustomers";
+import { ImageBanner } from "@/components/site/ImageBanner";
 import { About, CategoryGrid, ContactBlock, Featured, Hero, Promo, SpareParts, Testimonials, Trust, Why } from "@/components/site/sections";
+import autoWorkshopBanner from "@/assets/clean-steel-auto-workshop-banner.jpg";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(bundleQuery()),
@@ -27,6 +29,15 @@ function Home() {
     <>
       <Hero slides={data.slides} settings={settings} />
       <TrustedCustomers />
+      <ImageBanner
+        image={autoWorkshopBanner}
+        alt="Modern service workshop with blue vehicle lifts and tyre equipment"
+        eyebrow="Workshop solutions"
+        title="Equip your workshop for every job"
+        description="Explore professional lifts, compressors and tyre-service equipment for busy service bays."
+        cta={{ label: "Explore equipment", href: "/products" }}
+        variant="feature"
+      />
       {data.sections.filter((s) => s.enabled).map((s) => {
         const c = (s.content ?? {}) as Record<string, unknown>;
         switch (s.key) {

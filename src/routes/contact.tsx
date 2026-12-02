@@ -4,6 +4,7 @@ import { bundleQuery } from "@/lib/queries";
 import { DEFAULT_SETTINGS } from "@/lib/types";
 import { ContactBlock } from "@/components/site/sections";
 import { PageHero } from "@/components/site/Catalog";
+import autoWorkshopBanner from "@/assets/clean-steel-auto-workshop-banner.jpg";
 
 export const Route = createFileRoute("/contact")({
   loader: ({ context }) => context.queryClient.ensureQueryData(bundleQuery()),
@@ -27,7 +28,7 @@ function ContactPage() {
   const q = encodeURIComponent(settings.address ?? "");
   return (
     <>
-      <PageHero eyebrow="Contact" title="Get in touch" sub="Questions, quotations or spare parts — we're here to help." />
+      <PageHero eyebrow="Contact" title="Get in touch" sub="Questions, quotations or spare parts — we're here to help." image={autoWorkshopBanner} imageAlt="A clean modern vehicle service workshop" />
       <ContactBlock c={c} settings={settings} />
       {settings.address && (
         <div className="container-site pb-20">

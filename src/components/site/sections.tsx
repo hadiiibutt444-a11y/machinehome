@@ -54,7 +54,7 @@ export function Hero({ slides, settings }: { slides: HeroSlide[]; settings: Site
             <div className={`max-w-2xl pb-12 ${idx === i ? "animate-fade-up" : ""}`}>
               <div className="hero-brand mb-5">{settings.companyName} — INDUSTRIAL EQUIPMENT</div>
               <h1 className="hero-title font-display">{s.headline}</h1>
-              <div className="mt-6 h-px w-24 bg-gold" />
+              <div className="mt-6 h-px w-24 bg-electric" />
               {s.subtitle && <p className="mt-5 max-w-md text-base leading-relaxed text-steel">{s.subtitle}</p>}
               <div className="mt-8 flex flex-wrap gap-3">
                 {s.primary_label && <Button asChild size="lg" variant="electric"><SmartLink href={s.primary_link} settings={settings}>{s.primary_label} <ArrowRight /></SmartLink></Button>}
@@ -96,7 +96,7 @@ export function About({ c }: { c: C }) {
       <div className="container-site grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div className="relative pr-5 pb-5">
           <img src={c.image_url || aboutFallback} alt="Workshop equipment" loading="lazy" width={1200} height={1408} className="aspect-[5/4] w-full rounded-lg border object-cover shadow-card" />
-          <div className="absolute bottom-0 right-0 bg-gold px-6 py-5 font-display text-sm font-bold text-electric-foreground shadow-gold">MACHINE HOME <span className="mt-1 block font-sans text-xs font-medium">Built for industry.</span></div>
+          <div className="absolute bottom-0 right-0 bg-electric px-6 py-5 font-display text-sm font-bold text-electric-foreground shadow-electric">MACHINE HOME <span className="mt-1 block font-sans text-xs font-medium">Built for industry.</span></div>
         </div>
         <div>
           <SectionHead eyebrow={c.eyebrow} heading={c.heading} />
@@ -105,7 +105,7 @@ export function About({ c }: { c: C }) {
           </div>
           {Array.isArray(c.stats) && c.stats.length > 0 && (
             <div className="mt-8 grid grid-cols-3 gap-4 border-t pt-6">
-              {c.stats.map((s: C, i: number) => <div key={i}><div className="font-display text-3xl font-extrabold text-gold">{s.value}</div><div className="text-xs text-muted-foreground">{s.label}</div></div>)}
+              {c.stats.map((s: C, i: number) => <div key={i}><div className="font-display text-3xl font-extrabold text-electric">{s.value}</div><div className="text-xs text-muted-foreground">{s.label}</div></div>)}
             </div>
           )}
           {c.cta_label && <Button asChild className="mt-8" size="lg"><SmartLink href={c.cta_link}>{c.cta_label} <ArrowRight /></SmartLink></Button>}
@@ -175,7 +175,7 @@ export function Why({ c }: { c: C }) {
             const Icon = ((Icons as unknown as Record<string, Icons.LucideIcon>)[it.icon] ?? Icons.ShieldCheck);
             return (
               <div key={i} className="group rounded-lg border bg-card/60 p-7 transition-all hover:-translate-y-1 hover:shadow-lift">
-                <span className="grid h-12 w-12 place-items-center rounded-md bg-accent text-electric transition-colors group-hover:bg-gold group-hover:text-electric-foreground"><Icon className="h-6 w-6" /></span>
+                <span className="grid h-12 w-12 place-items-center rounded-md bg-accent text-electric transition-colors group-hover:bg-electric group-hover:text-electric-foreground"><Icon className="h-6 w-6" /></span>
                 <h3 className="mt-5 font-display text-lg font-bold">{it.title}</h3>
                 <p className="mt-2 text-sm text-navy-muted">{it.text}</p>
               </div>
@@ -225,7 +225,7 @@ export function Testimonials({ items, c }: { items: Testimonial[]; c: C }) {
 
 export function Promo({ c, settings }: { c: C; settings: SiteSettings }) {
   return (
-    <section className="bg-gold py-16 text-electric-foreground">
+    <section className="bg-electric py-16 text-electric-foreground">
       <div className="container-site flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div>
           <h2 className="font-display text-2xl font-extrabold md:text-3xl">{c.heading}</h2>

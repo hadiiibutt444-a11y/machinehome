@@ -96,10 +96,10 @@
 
   --shadow-card: 0 1px 2px oklch(0.31 0.04 248 / 5%), 0 14px 30px -22px oklch(0.31 0.04 248 / 24%);
   --shadow-lift: 0 20px 38px -24px oklch(0.31 0.04 248 / 32%), 0 0 0 1px color-mix(in oklab, var(--electric) 28%, transparent);
-  --shadow-gold: 0 10px 28px -12px color-mix(in oklab, var(--electric) 35%, transparent);
+  --shadow-electric: 0 10px 28px -12px color-mix(in oklab, var(--electric) 35%, transparent);
   --hero-surface: oklch(0.24 0.035 248);
   --gradient-hero: linear-gradient(90deg, var(--hero-surface) 0%, color-mix(in oklab, var(--hero-surface) 94%, transparent) 30%, color-mix(in oklab, var(--hero-surface) 68%, transparent) 58%, color-mix(in oklab, var(--hero-surface) 25%, transparent) 100%);
-  --gradient-gold: linear-gradient(120deg, var(--electric-glow), var(--electric) 52%, oklch(0.47 0.11 248));
+  --gradient-electric: linear-gradient(120deg, var(--electric-glow), var(--electric) 52%, oklch(0.47 0.11 248));
   --gradient-section: radial-gradient(ellipse at top right, color-mix(in oklab, var(--electric) 7%, transparent), transparent 58%);
   --customer-green: oklch(0.7 0.14 157);
   --customer-blue: oklch(0.7 0.14 253);
@@ -157,17 +157,14 @@
     padding-inline: 2rem;
   }
 }
-@utility text-gold {
-  background: var(--gradient-gold);
+@utility text-electric-gradient {
+  background: var(--gradient-electric);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-@utility bg-gold {
-  background: var(--gradient-gold);
-}
-@utility shadow-gold {
-  box-shadow: var(--shadow-gold);
+@utility shadow-electric {
+  box-shadow: var(--shadow-electric);
 }
 @utility bg-section-glow {
   background-image: var(--gradient-section);
@@ -211,11 +208,21 @@
 .site-header { background: color-mix(in oklab, var(--background) 80%, transparent); backdrop-filter: blur(14px); }
 .category-photo { mix-blend-mode: multiply; }
 .photo-stage { background: radial-gradient(circle at 50% 40%, oklch(0.99 0 0), var(--equipment-surface)); }
+.site-image-banner { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); color: var(--navy-foreground); }
+.site-image-banner--page { min-height: 320px; border-bottom: 1px solid var(--border); }
+.site-image-banner--feature { max-width: 80rem; min-height: 360px; margin: 4rem auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.site-image-banner__image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.site-image-banner__overlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in oklab, var(--navy) 96%, transparent) 0%, color-mix(in oklab, var(--navy) 84%, transparent) 48%, color-mix(in oklab, var(--navy) 24%, transparent) 100%); }
+.site-image-banner__content { position: relative; z-index: 1; display: flex; min-height: inherit; flex-direction: column; justify-content: center; padding-block: 4rem; }
 @media (max-width: 767px) {
   .site-hero { height: auto; min-height: 640px; }
   .site-hero .hero-content { justify-content: flex-start; padding-top: 80px; }
   .site-hero .bg-hero-overlay { background: linear-gradient(180deg, color-mix(in oklab, var(--hero-surface) 90%, transparent), color-mix(in oklab, var(--hero-surface) 75%, transparent)) !important; opacity: 1 !important; }
   .site-hero .hero-caption { display: none; }
+  .site-image-banner--page { min-height: 300px; }
+  .site-image-banner--feature { min-height: 350px; margin-block: 2.5rem; }
+  .site-image-banner__overlay { background: linear-gradient(180deg, color-mix(in oklab, var(--navy) 86%, transparent) 0%, color-mix(in oklab, var(--navy) 74%, transparent) 100%); }
+  .site-image-banner__content { padding-block: 3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

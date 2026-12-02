@@ -16,7 +16,7 @@ export function TrustedCustomers() {
       <div className="container-site">
         <div className="text-center">
           <div className="eyebrow justify-center">Trusted by industry leaders</div>
-          <h2 id="trusted-customers" className="mt-3 font-display text-2xl font-bold md:text-3xl">Our <span className="text-gold">trusted customers</span></h2>
+          <h2 id="trusted-customers" className="mt-3 font-display text-2xl font-bold md:text-3xl">Our <span className="text-electric-gradient">trusted customers</span></h2>
         </div>
       </div>
       <div className="customer-marquee mt-10 overflow-hidden">

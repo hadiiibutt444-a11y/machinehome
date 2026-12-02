@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Catalog, PageHero } from "@/components/site/Catalog";
+import partsBanner from "@/assets/clean-steel-parts-banner.jpg";
 
 export const Route = createFileRoute("/spare-parts")({
   head: () => ({
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/spare-parts")({
   }),
   component: () => (
     <>
-      <PageHero eyebrow="After-sales" title="Spare Parts & Support" sub="Tell us your machine's model and we'll help you find the right part." />
+      <PageHero eyebrow="After-sales" title="Spare Parts & Support" sub="Tell us your machine's model and we'll help you find the right part." image={partsBanner} imageAlt="Compressor filters, fittings and service tools arranged in a workshop" />
       <div className="container-site py-12"><Catalog category="compressor-spare-parts" /></div>
     </>
   ),
