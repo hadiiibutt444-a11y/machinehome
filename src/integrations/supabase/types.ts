@@ -29,6 +29,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -76,6 +77,7 @@ export type Database = {
           subtitle: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -112,15 +114,16 @@ export type Database = {
       }
       homepage_sections: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           enabled: boolean
           key: string
           label: string
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           enabled?: boolean
           key: string
           label: string
@@ -128,7 +131,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           enabled?: boolean
           key?: string
           label?: string
@@ -142,7 +145,7 @@ export type Database = {
           created_at: string
           email: string | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           kind: string
           message: string
           name: string
@@ -151,11 +154,12 @@ export type Database = {
           status: string
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           kind?: string
           message?: string
           name: string
@@ -168,7 +172,7 @@ export type Database = {
           created_at?: string
           email?: string | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           kind?: string
           message?: string
           name?: string
@@ -189,6 +193,7 @@ export type Database = {
           sort_order: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           alt?: string | null
           created_at?: string
@@ -243,10 +248,11 @@ export type Database = {
           sku: string | null
           slug: string
           sort_order: number
-          specs: Json
+          specs: NonNullable<Json>
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           accessories?: string[]
           applications?: string[]
@@ -272,7 +278,7 @@ export type Database = {
           sku?: string | null
           slug: string
           sort_order?: number
-          specs?: Json
+          specs?: NonNullable<Json>
           updated_at?: string
           video_url?: string | null
         }
@@ -301,7 +307,7 @@ export type Database = {
           sku?: string | null
           slug?: string
           sort_order?: number
-          specs?: Json
+          specs?: NonNullable<Json>
           updated_at?: string
           video_url?: string | null
         }
@@ -317,17 +323,18 @@ export type Database = {
       }
       site_settings: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
@@ -345,6 +352,7 @@ export type Database = {
           sort_order: number
           text: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           created_at?: string
@@ -376,6 +384,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
