@@ -52,7 +52,7 @@ function Products() {
       short_description: edit.short_description ?? "", description: edit.description ?? "", price: num(edit.price), sale_price: num(edit.sale_price),
       quote_only: !!edit.quote_only, published: edit.published ?? true, featured: !!edit.featured, is_new: !!edit.is_new, video_url: edit.video_url || null,
       seo_title: edit.seo_title || null, seo_description: edit.seo_description || null,
-      specs: specs as unknown as Json, features: lines(edit.featuresText), applications: lines(edit.applicationsText), accessories: lines(edit.accessoriesText),
+      specs: specs as unknown as NonNullable<Json>, features: lines(edit.featuresText), applications: lines(edit.applicationsText), accessories: lines(edit.accessoriesText),
     };
     const res = edit.id ? await supabase.from("products").update(row).eq("id", edit.id).select("id").single() : await supabase.from("products").insert(row).select("id").single();
     if (res.error) { setSaving(false); return toast.error(res.error.message); }

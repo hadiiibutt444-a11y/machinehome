@@ -58,7 +58,7 @@ export function Hero({ slides, settings }: { slides: HeroSlide[]; settings: Site
               {s.subtitle && <p className="mt-5 max-w-md text-base leading-relaxed text-steel">{s.subtitle}</p>}
               <div className="mt-8 flex flex-wrap gap-3">
                 {s.primary_label && <Button asChild size="lg" variant="electric"><SmartLink href={s.primary_link} settings={settings}>{s.primary_label} <ArrowRight /></SmartLink></Button>}
-                {s.secondary_label && <Button asChild size="lg" variant="outline"><SmartLink href={s.secondary_link} settings={settings}>{s.secondary_label}</SmartLink></Button>}
+                {s.secondary_label && <Button asChild size="lg" variant="onDark"><SmartLink href={s.secondary_link} settings={settings}>{s.secondary_label}</SmartLink></Button>}
               </div>
             </div>
             <div className="hero-caption absolute bottom-7 text-xs font-medium text-steel">Air Compressors <span className="mx-3 text-electric">·</span> Workshop Equipment <span className="mx-3 text-electric">·</span> Industrial Solutions</div>

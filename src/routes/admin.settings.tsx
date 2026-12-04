@@ -25,7 +25,7 @@ function Settings() {
   useEffect(() => { if (data) setS(data); }, [data]);
   if (!s) return null;
   const save = async () => {
-    const { error } = await supabase.from("site_settings").upsert({ id: 1, data: s as unknown as Json });
+    const { error } = await supabase.from("site_settings").upsert({ id: 1, data: s as unknown as NonNullable<Json> });
     if (error) return toast.error(error.message);
     toast.success("Settings saved"); qc.invalidateQueries();
   };

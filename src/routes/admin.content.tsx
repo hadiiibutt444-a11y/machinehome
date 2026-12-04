@@ -40,7 +40,7 @@ function SectionEditor({ s }: { s: SectionRow }) {
   const [enabled, setEnabled] = useState(s.enabled);
   const [order, setOrder] = useState(s.sort_order);
   const save = async () => {
-    const { error } = await supabase.from("homepage_sections").update({ content: c as Json, enabled, sort_order: order }).eq("key", s.key);
+    const { error } = await supabase.from("homepage_sections").update({ content: c as unknown as NonNullable<Json>, enabled, sort_order: order }).eq("key", s.key);
     if (error) toast.error(error.message); else { toast.success("Saved"); refresh(); }
   };
   return (

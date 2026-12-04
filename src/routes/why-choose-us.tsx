@@ -3,6 +3,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { bundleQuery } from "@/lib/queries";
 import { DEFAULT_SETTINGS } from "@/lib/types";
 import { Promo, SpareParts, Why } from "@/components/site/sections";
+import { ImageBanner } from "@/components/site/ImageBanner";
+import autoWorkshopBanner from "@/assets/clean-steel-auto-workshop-banner.jpg";
 
 export const Route = createFileRoute("/why-choose-us")({
   loader: ({ context }) => context.queryClient.ensureQueryData(bundleQuery()),
@@ -26,6 +28,15 @@ function WhyPage() {
   return (
     <>
       <Why c={sec("why")} />
+      <ImageBanner
+        image={autoWorkshopBanner}
+        alt="Vehicle service workshop with professional lifts and tyre equipment"
+        eyebrow="Workshop equipment"
+        title="The right setup for demanding service bays"
+        description="Explore equipment for vehicle lifting, tyre service and compressed air systems."
+        cta={{ label: "Browse equipment", href: "/products" }}
+        variant="feature"
+      />
       <SpareParts c={sec("spare_parts")} />
       <Promo c={sec("promo")} settings={settings} />
     </>
