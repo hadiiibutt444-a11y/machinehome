@@ -2,5 +2,5 @@
 - [x] Preserve the existing catalog, inquiry, quote-cart, and admin functionality.
 - [x] Keep the Clean Steel palette and trusted-customer showcase.
 - [x] Create three photo-real industrial banner images in matching blue-and-steel tones.
-- [ ] Apply the shared image-banner treatment across the homepage and relevant public page headers.
-- [ ] Verify image loading, text contrast, and layout on desktop and mobile.
+- [x] Apply the shared image-banner treatment across the homepage and relevant public page headers.
+- [x] Verify image loading, text contrast, links, and layout on desktop and mobile.
