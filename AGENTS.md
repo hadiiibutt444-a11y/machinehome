@@ -13,3 +13,4 @@
 - Render the trusted customer showcase as a browser-safe presentation component; it must not change existing content management or database behavior.
 - Use bundled equipment photography only as presentation fallbacks; uploaded media and managed content must continue to take precedence.
 - Keep public industrial photo banners in one shared accessible component so imagery, overlays, and calls to action stay visually consistent.
+- Serve private-bucket media publicly only after confirming its path is referenced by website content; keep direct reads owner- or admin-scoped.

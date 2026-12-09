@@ -1,13 +1,17 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ImagePlus, Loader2, Star, Trash2, GripVertical } from "lucide-react";
 import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
 import { uploadImage, validateImage } from "@/lib/admin";
 
-export type Img = { url: string; path?: string | null; alt?: string | null; id?: string };
+export type Img = { url: string; path?: string | null; alt?: string | null; id?: string; previewUrl?: string };
 
 function useUploader(folder: string) {
   const [busy, setBusy] = useState<{ done: number; total: number } | null>(null);
+  const previews = useRef<string[]>([]);
+  useEffect(() => () => {
+    previews.current.forEach((url) => URL.revokeObjectURL(url));
+  }, []);
   const run = async (files: File[]) => {
     const ok = files.filter((f) => {
       const e = validateImage(f);
@@ -20,7 +24,9 @@ function useUploader(folder: string) {
     for (const f of ok) {
       try {
         const r = await uploadImage(f, folder);
-        out.push({ url: r.url, path: r.path, alt: null });
+        const previewUrl = URL.createObjectURL(f);
+        previews.current.push(previewUrl);
+        out.push({ url: r.url, path: r.path, alt: null, previewUrl });
       } catch (e) {
         toast.error(`${f.name}: ${(e as Error).message}`);
       }
@@ -65,15 +71,16 @@ function DropZone({ onFiles, multiple, busy, label }: { onFiles: (f: File[]) => 
 
 export function SingleImage({ value, onChange, folder, label = "Upload image" }: { value?: string | null; onChange: (url: string | null) => void; folder: string; label?: string }) {
   const { busy, run } = useUploader(folder);
+  const [preview, setPreview] = useState<{ url: string; previewUrl: string } | null>(null);
   return (
     <div className="space-y-2">
       {value && (
         <div className="relative inline-block">
-          <img src={value} alt="" className="h-32 rounded-md border object-cover" />
-          <button type="button" onClick={() => onChange(null)} className="absolute right-1 top-1 rounded-sm bg-card p-1 shadow" aria-label="Remove image"><Trash2 className="h-4 w-4 text-destructive" /></button>
+          <img src={preview?.url === value ? preview.previewUrl : value} alt="" className="h-32 rounded-md border object-cover" />
+          <button type="button" onClick={() => { setPreview(null); onChange(null); }} className="absolute right-1 top-1 rounded-sm bg-card p-1 shadow" aria-label="Remove image"><Trash2 className="h-4 w-4 text-destructive" /></button>
         </div>
       )}
-      <DropZone label={value ? "Replace image" : label} busy={busy} onFiles={async (f) => { const r = await run(f.slice(0, 1)); if (r[0]) onChange(r[0].url); }} />
+      <DropZone label={value ? "Replace image" : label} busy={busy} onFiles={async (f) => { const r = await run(f.slice(0, 1)); if (r[0]) { setPreview(r[0].previewUrl ? { url: r[0].url, previewUrl: r[0].previewUrl } : null); onChange(r[0].url); } }} />
     </div>
   );
 }
@@ -100,7 +107,7 @@ export function Gallery({ images, onChange, folder }: { images: Img[]; onChange:
               onDrop={() => { if (drag !== null && drag !== i) move(drag, i); setDrag(null); }}
               className={`group relative aspect-square overflow-hidden rounded-md border-2 bg-muted ${i === 0 ? "border-electric" : "border-transparent"}`}
             >
-              <img src={im.url} alt="" className="h-full w-full object-cover" />
+              <img src={im.previewUrl ?? im.url} alt="" className="h-full w-full object-cover" />
               <div className="absolute left-1 top-1 flex items-center gap-1 rounded-sm bg-card/90 px-1 text-[10px] font-bold">
                 <GripVertical className="h-3 w-3" />{i === 0 ? "MAIN" : i + 1}
               </div>
