@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 type ImageBannerProps = {
@@ -11,6 +12,7 @@ type ImageBannerProps = {
   variant?: "page" | "feature";
   titleAs?: "h1" | "h2";
   cta?: { label: string; href: "/products" | "/contact" };
+  footer?: ReactNode;
 };
 
 export function ImageBanner({
@@ -22,6 +24,7 @@ export function ImageBanner({
   variant = "feature",
   titleAs = "h2",
   cta,
+  footer,
 }: ImageBannerProps) {
   const Heading = titleAs;
 
@@ -35,6 +38,7 @@ export function ImageBanner({
           {title}
         </Heading>
         {description && <p className="mt-4 max-w-xl leading-relaxed text-navy-muted">{description}</p>}
+        {footer}
         {cta && (
           <Button asChild size="lg" variant="electric" className="mt-7 w-fit">
             <Link to={cta.href}>

@@ -4,10 +4,13 @@ import * as Icons from "lucide-react";
 import { ArrowRight, Check, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "./ProductCard";
+import { ImageBanner } from "./ImageBanner";
 import { InquiryForm } from "./InquiryForm";
 import { waLink } from "@/lib/whatsapp";
+import { getPromotionCountdown } from "@/lib/promotion";
 import heroFallback from "@/assets/premium-equipment-showroom.jpg";
 import aboutFallback from "@/assets/about.jpg";
+import compressorBanner from "@/assets/clean-steel-compressor-banner.jpg";
 import { EquipmentIllustration } from "./EquipmentIllustration";
 import pistonPhoto from "@/assets/category-piston-compressor.jpg";
 import screwPhoto from "@/assets/category-screw-compressor.jpg";
@@ -224,19 +227,52 @@ export function Testimonials({ items, c }: { items: Testimonial[]; c: C }) {
 }
 
 export function Promo({ c, settings }: { c: C; settings: SiteSettings }) {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const saleEndAt = typeof c.sale_end_at === "string" ? c.sale_end_at : "";
+  const countdown = now === null ? null : getPromotionCountdown(saleEndAt, now);
+  const offerText = typeof c.offer_text === "string" ? c.offer_text.trim() : "";
+  const image = typeof c.image_url === "string" && c.image_url.trim() ? c.image_url : compressorBanner;
+  const title = typeof c.heading === "string" ? c.heading : "Workshop equipment offers";
+  const description = typeof c.body === "string" ? c.body : undefined;
+
   return (
-    <section className="bg-electric py-16 text-electric-foreground">
-      <div className="container-site flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-        <div>
-          <h2 className="font-display text-2xl font-extrabold md:text-3xl">{c.heading}</h2>
-          {c.body && <p className="mt-2 opacity-90">{c.body}</p>}
+    <ImageBanner
+      image={image}
+      alt="Industrial air compressor and air receiver in a professional workshop"
+      eyebrow="Workshop offers"
+      title={title}
+      description={description}
+      variant="feature"
+      footer={(
+        <div className="mt-6 flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col items-start gap-4">
+            {countdown && (
+              <div className="flex flex-wrap items-center gap-3">
+                {offerText && <span className="rounded-sm bg-electric px-3 py-2 text-sm font-bold text-electric-foreground">{offerText}</span>}
+                <div role="timer" aria-live="off" aria-label={`Offer ends in ${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, and ${countdown.seconds} seconds`} className="flex gap-2 text-center">
+                  {([['Days', countdown.days], ['Hours', countdown.hours], ['Minutes', countdown.minutes], ['Seconds', countdown.seconds]] as const).map(([label, value]) => (
+                    <div key={label} className="min-w-14 rounded-sm border border-navy-foreground/25 bg-navy/35 px-2 py-1.5">
+                      <div className="font-display text-lg font-bold tabular-nums">{String(value).padStart(2, "0")}</div>
+                      <div className="text-[10px] uppercase tracking-wide text-navy-muted">{label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="flex flex-wrap gap-3">
+              {typeof c.cta_label === "string" && c.cta_label && <Button asChild size="lg" variant="electric"><SmartLink href={typeof c.cta_link === "string" ? c.cta_link : "/contact"} settings={settings}>{c.cta_label}</SmartLink></Button>}
+              <Button asChild size="lg" variant="onDark"><a href={waLink(settings.whatsapp, settings.whatsappMessage)} target="_blank" rel="noreferrer">WhatsApp us</a></Button>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-3">
-          {c.cta_label && <Button asChild size="lg" variant="secondary"><SmartLink href={c.cta_link} settings={settings}>{c.cta_label}</SmartLink></Button>}
-          <Button asChild size="lg" variant="onDark"><a href={waLink(settings.whatsapp, settings.whatsappMessage)} target="_blank" rel="noreferrer">WhatsApp us</a></Button>
-        </div>
-      </div>
-    </section>
+      )}
+    />
   );
 }
 

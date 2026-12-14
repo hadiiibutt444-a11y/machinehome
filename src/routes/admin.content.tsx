@@ -52,7 +52,18 @@ function SectionEditor({ s }: { s: SectionRow }) {
           <Input type="number" className="h-8 w-20" value={order} onChange={(e) => setOrder(Number(e.target.value))} aria-label="Order" />
         </div>
       </div>
-      {Object.entries(c).map(([k, v]) => (
+      {s.key === "promo" && (
+        <div className="space-y-4 rounded-md border bg-muted/40 p-4">
+          <div>
+            <div className="mb-2 text-sm font-semibold">Promotion banner image</div>
+            <SingleImage folder="content" value={typeof c.image_url === "string" ? c.image_url : null} onChange={(url) => setC({ ...c, image_url: url })} label="Choose banner image" />
+          </div>
+          <label className="block space-y-1 text-sm"><span className="font-medium">Offer text (optional)</span><Input value={typeof c.offer_text === "string" ? c.offer_text : ""} onChange={(e) => setC({ ...c, offer_text: e.target.value })} placeholder="Enter your confirmed offer" /></label>
+          <label className="block space-y-1 text-sm"><span className="font-medium">Sale ends (Pakistan time)</span><Input type="datetime-local" value={typeof c.sale_end_at === "string" ? c.sale_end_at : ""} onChange={(e) => setC({ ...c, sale_end_at: e.target.value })} /></label>
+          <p className="text-xs text-muted-foreground">The countdown and offer text appear only while a valid sale deadline is in the future. Leave the date empty to hide them.</p>
+        </div>
+      )}
+      {Object.entries(c).filter(([k]) => !(s.key === "promo" && ["image_url", "offer_text", "sale_end_at"].includes(k))).map(([k, v]) => (
         <label key={k} className="block space-y-1 text-sm"><span className="font-medium capitalize">{k.replace(/_/g, " ")}</span>
           {k === "image_url" ? <SingleImage folder="content" value={v as string | null} onChange={(u) => setC({ ...c, [k]: u })} />
             : typeof v === "string" ? (v.length > 80 || k === "body" ? <Textarea rows={4} value={v} onChange={(e) => setC({ ...c, [k]: e.target.value })} /> : <Input value={v} onChange={(e) => setC({ ...c, [k]: e.target.value })} />)
